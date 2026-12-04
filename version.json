@@ -1,14 +1,16 @@
 {
-  "version": "1.0.11",
-  "date": "2026-12-03",
+  "version": "1.0.12",
+  "date": "2026-12-04",
   "notes": [
-    "三个模块（问题件 / 异常件 / 轨迹）都支持导入 Excel 批量查询：后台跑完直接给结果文件，界面不铺结果，上千单也不卡",
-    "新增「批量任务」模块：任务独立运行，切到别的模块不中断，完成后自动下载；支持快速模式（不取客户名，约快一倍）",
-    "问题件新增「客户」列；三个模块单量上限统一提到 1000",
-    "轨迹：内外判定不一致的单号标色、点运单号复制；记录弹窗/表格长文本截断并悬停看全文"
+    "单量上限提到 3000 个：超过 1000 自动分批，同一个任务里顺序跑完再合并结果，不用自己拆文件",
+    "大批量快了一倍多：接口连接复用 + 轨迹并发拉取，600 单从 4 分钟降到 2 分钟左右；上千单的轨迹页自动折叠，不再卡顿",
+    "网络抖动的单号会自动重试，整批跑完再补查一轮，明显减少「部分失败」",
+    "轨迹判定修正：分拣扫描有实际操作人就算有效轨迹；重派后又上架的不会再被误判成「重派中」",
+    "轨迹内外不一致的运单号直接标橙，导出的 Excel 同步标记；点运单号即可复制",
+    "文案与交互：单次建议 200 个（超出用 Excel 导入更方便）、半屏下内外部固定左右、新增窗口置顶、修复登录倒计时与文件选择框显示"
   ],
-  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.11/epss-workbench-1.0.11.zip",
-  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.11/epss-workbench-patch-1.0.11.zip",
+  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.12/epss-workbench-1.0.12.zip",
+  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.12/epss-workbench-patch-1.0.12.zip",
   "patchMinVersion": "1.0.7.1",
   "docUrl": "https://acnjh1thgeif.larkenterprise.com/docx/HIF7dL86To5nwcxK9IZcOMuHnvb"
 }
