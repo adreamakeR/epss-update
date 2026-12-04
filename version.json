@@ -1,12 +1,14 @@
 {
-  "version": "1.0.10",
-  "date": "2026-11-27",
+  "version": "1.0.11",
+  "date": "2026-12-03",
   "notes": [
-    "轨迹查询在半屏下保持内部/对外左右并排，不再堆成上下两段",
-    "顶栏新增「置顶」按钮：窗口可固定在最上层，状态自动记住"
+    "三个模块（问题件 / 异常件 / 轨迹）都支持导入 Excel 批量查询：后台跑完直接给结果文件，界面不铺结果，上千单也不卡",
+    "新增「批量任务」模块：任务独立运行，切到别的模块不中断，完成后自动下载；支持快速模式（不取客户名，约快一倍）",
+    "问题件新增「客户」列；三个模块单量上限统一提到 1000",
+    "轨迹：内外判定不一致的单号标色、点运单号复制；记录弹窗/表格长文本截断并悬停看全文"
   ],
-  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.10/epss-workbench-1.0.10.zip",
-  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.10/epss-workbench-patch-1.0.10.zip",
+  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.11/epss-workbench-1.0.11.zip",
+  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.11/epss-workbench-patch-1.0.11.zip",
   "patchMinVersion": "1.0.7.1",
   "docUrl": "https://acnjh1thgeif.larkenterprise.com/docx/HIF7dL86To5nwcxK9IZcOMuHnvb"
 }
