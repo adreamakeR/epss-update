@@ -1,7 +1,8 @@
 {
-  "version": "1.0.13",
+  "version": "1.0.13.1",
   "date": "2026-12-09",
   "notes": [
+    "修复 1.0.13 异常件导出 Excel 时「指令类型」列空白（服务端漏映射该字段）；同时修正带图片导出时图片锚点列错位",
     "轨迹判定更准：新增「拦截中」（Parcel interception reminder）与「地址不正确/不完整」（Incorrect/Insufficient Address）；西语「Destrucción de paquetes de descarte」识别为「下架 · 销毁」",
     "销毁后跟着的弃件合并、交承运商、车次出发到站、整车卸货等处置链事件，不再把「下架 · 销毁」冲成运输中",
     "退回口径修正：「Returned to sorting center」按正常运输处理，只有真正退回寄件客户才标「退回中」；没有下架动作不会再出现「下架 · 退回中」",
@@ -10,8 +11,8 @@
     "界面优化：轨迹查询窄屏按钮两两成对不再竖排大按钮；全部收起 / 全部展开合并成一个按钮；右下角新增「回到顶部」",
     "修复批量任务大单量报 Failed to fetch：结果文件回传的请求体上限从 512KB 放宽（异常件 32MB、轨迹 64MB），超限改为明确提示并建议分批导出"
   ],
-  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.13/epss-workbench-1.0.13.zip",
-  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.13/epss-workbench-patch-1.0.13.zip",
+  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.13.1/epss-workbench-1.0.13.1.zip",
+  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.13.1/epss-workbench-patch-1.0.13.1.zip",
   "patchMinVersion": "1.0.7.1",
   "docUrl": "https://acnjh1thgeif.larkenterprise.com/docx/HIF7dL86To5nwcxK9IZcOMuHnvb"
 }
