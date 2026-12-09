@@ -1,16 +1,17 @@
 {
-  "version": "1.0.12",
-  "date": "2026-12-04",
+  "version": "1.0.13",
+  "date": "2026-12-09",
   "notes": [
-    "单量上限提到 3000 个：超过 1000 自动分批，同一个任务里顺序跑完再合并结果，不用自己拆文件",
-    "大批量快了一倍多：接口连接复用 + 轨迹并发拉取，600 单从 4 分钟降到 2 分钟左右；上千单的轨迹页自动折叠，不再卡顿",
-    "网络抖动的单号会自动重试，整批跑完再补查一轮，明显减少「部分失败」",
-    "轨迹判定修正：分拣扫描有实际操作人就算有效轨迹；重派后又上架的不会再被误判成「重派中」",
-    "轨迹内外不一致的运单号直接标橙，导出的 Excel 同步标记；点运单号即可复制",
-    "文案与交互：单次建议 200 个（超出用 Excel 导入更方便）、半屏下内外部固定左右、新增窗口置顶、修复登录倒计时与文件选择框显示"
+    "轨迹判定更准：新增「拦截中」（Parcel interception reminder）与「地址不正确/不完整」（Incorrect/Insufficient Address）；西语「Destrucción de paquetes de descarte」识别为「下架 · 销毁」",
+    "销毁后跟着的弃件合并、交承运商、车次出发到站、整车卸货等处置链事件，不再把「下架 · 销毁」冲成运输中",
+    "退回口径修正：「Returned to sorting center」按正常运输处理，只有真正退回寄件客户才标「退回中」；没有下架动作不会再出现「下架 · 退回中」",
+    "断更优先级最高：挂满 10 天（SHEIN-D2D 15 天）先提示疑似断更，拦截中 / 地址不正确只在时效内显示",
+    "异常件查询新增「指令类型」列（处理人右侧），表格、CSV、Excel 导出同步",
+    "界面优化：轨迹查询窄屏按钮两两成对不再竖排大按钮；全部收起 / 全部展开合并成一个按钮；右下角新增「回到顶部」",
+    "修复批量任务大单量报 Failed to fetch：结果文件回传的请求体上限从 512KB 放宽（异常件 32MB、轨迹 64MB），超限改为明确提示并建议分批导出"
   ],
-  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.12/epss-workbench-1.0.12.zip",
-  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.12/epss-workbench-patch-1.0.12.zip",
+  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.13/epss-workbench-1.0.13.zip",
+  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.13/epss-workbench-patch-1.0.13.zip",
   "patchMinVersion": "1.0.7.1",
   "docUrl": "https://acnjh1thgeif.larkenterprise.com/docx/HIF7dL86To5nwcxK9IZcOMuHnvb"
 }
