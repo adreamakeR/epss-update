@@ -1,18 +1,18 @@
 {
-  "version": "1.0.13.1",
-  "date": "2026-12-09",
+  "version": "2.0.0",
+  "date": "2026-12-10",
   "notes": [
-    "修复 1.0.13 异常件导出 Excel 时「指令类型」列空白（服务端漏映射该字段）；同时修正带图片导出时图片锚点列错位",
-    "轨迹判定更准：新增「拦截中」（Parcel interception reminder）与「地址不正确/不完整」（Incorrect/Insufficient Address）；西语「Destrucción de paquetes de descarte」识别为「下架 · 销毁」",
-    "销毁后跟着的弃件合并、交承运商、车次出发到站、整车卸货等处置链事件，不再把「下架 · 销毁」冲成运输中",
-    "退回口径修正：「Returned to sorting center」按正常运输处理，只有真正退回寄件客户才标「退回中」；没有下架动作不会再出现「下架 · 退回中」",
-    "断更优先级最高：挂满 10 天（SHEIN-D2D 15 天）先提示疑似断更，拦截中 / 地址不正确只在时效内显示",
-    "异常件查询新增「指令类型」列（处理人右侧），表格、CSV、Excel 导出同步",
-    "界面优化：轨迹查询窄屏按钮两两成对不再竖排大按钮；全部收起 / 全部展开合并成一个按钮；右下角新增「回到顶部」",
-    "修复批量任务大单量报 Failed to fetch：结果文件回传的请求体上限从 512KB 放宽（异常件 32MB、轨迹 64MB），超限改为明确提示并建议分批导出"
+    "支持两个后台：顶栏「小件 / 大件」左右切换，Parcel 小件与 Ground 大件各登各的账号、互不影响；大件支持问题件、异常件、轨迹、签收图片、客户名、导出与批量任务",
+    "登录：两个系统分别登录（浏览器登录 / 账号密码 / 令牌），未登录的系统会明确提示，不会把查询打到另一个后台",
+    "轨迹判定新增「交付尾程」（Handover to Lastmile）：交给尾程商后对外不再回传，不再误报疑似断更",
+    "轨迹判定修正：内外都是下单状态时不再标「内外判定不同」；「拦截中」「地址不正确/不完整」两个状态的持续时长与断更优先级已对齐业务口径",
+    "异常件新增「指令类型」列（表格、CSV、Excel 同步），批量导出时图片锚点列位置修正",
+    "批量任务：单次上限 3000 个（超 1000 自动分批），结果文件回传上限放宽（异常件 32MB、轨迹 64MB），超限给明确提示",
+    "切错后台查过的单号，切到正确后台后不会再命中空结果（轨迹 / 异常件缓存、批量任务均按系统隔离）；整批查不到时汇总行会提示确认单号是否属于该系统",
+    "快速查询悬浮球跟随主界面系统，标题栏可直接切换；窄屏按钮两两成对、全部收起/展开合一、右下角回到顶部"
   ],
-  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.13.1/epss-workbench-1.0.13.1.zip",
-  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v1.0.13.1/epss-workbench-patch-1.0.13.1.zip",
-  "patchMinVersion": "1.0.7.1",
+  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.0/epss-workbench-2.0.0.zip",
+  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.0/epss-workbench-patch-2.0.0.zip",
+  "patchMinVersion": "1.0.13.1",
   "docUrl": "https://acnjh1thgeif.larkenterprise.com/docx/HIF7dL86To5nwcxK9IZcOMuHnvb"
 }
