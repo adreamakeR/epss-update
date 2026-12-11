@@ -1,18 +1,14 @@
 {
-  "version": "2.0.0",
-  "date": "2026-12-10",
+  "version": "2.0.1",
+  "date": "2026-12-11",
   "notes": [
-    "支持两个后台：顶栏「小件 / 大件」左右切换，Parcel 小件与 Ground 大件各登各的账号、互不影响；大件支持问题件、异常件、轨迹、签收图片、客户名、导出与批量任务",
-    "登录：两个系统分别登录（浏览器登录 / 账号密码 / 令牌），未登录的系统会明确提示，不会把查询打到另一个后台",
-    "轨迹判定新增「交付尾程」（Handover to Lastmile）：交给尾程商后对外不再回传，不再误报疑似断更",
-    "轨迹判定修正：内外都是下单状态时不再标「内外判定不同」；「拦截中」「地址不正确/不完整」两个状态的持续时长与断更优先级已对齐业务口径",
-    "异常件新增「指令类型」列（表格、CSV、Excel 同步），批量导出时图片锚点列位置修正",
-    "批量任务：单次上限 3000 个（超 1000 自动分批），结果文件回传上限放宽（异常件 32MB、轨迹 64MB），超限给明确提示",
-    "切错后台查过的单号，切到正确后台后不会再命中空结果（轨迹 / 异常件缓存、批量任务均按系统隔离）；整批查不到时汇总行会提示确认单号是否属于该系统",
-    "快速查询悬浮球跟随主界面系统，标题栏可直接切换；窄屏按钮两两成对、全部收起/展开合一、右下角回到顶部"
+    "修复大件登录频繁掉线：令牌在上游约 30 分钟无请求即失效，现在开着软件时会自动保活续期；真失效了先尝试从浏览器静默换新令牌，换不到才提示「登录已过期 · 点击重新登录」，不再直接变成未登录",
+    "修复已销毁的单显示「运输中」：销毁后被运往销毁点的中转扫描（签入/离开分拣中心、车次出发到达）不再被当成包裹复活；判定改为反向识别，只有重新上架 / 出库派送 / 签收 / 重新装袋才算恢复",
+    "修复大件「内外都是下单状态」被误标为「内外判定不同」：大件的下单文案是「GOFO GROUND gets the order information」，之前没识别到",
+    "顺带清理：同一系统重新登录后不再累积历史会话（此前一台机器可攒下 60 多个僵尸会话），启动时自动只保留最新一个"
   ],
-  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.0/epss-workbench-2.0.0.zip",
-  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.0/epss-workbench-patch-2.0.0.zip",
+  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.1/epss-workbench-2.0.1.zip",
+  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.1/epss-workbench-patch-2.0.1.zip",
   "patchMinVersion": "1.0.13.1",
   "docUrl": "https://acnjh1thgeif.larkenterprise.com/docx/HIF7dL86To5nwcxK9IZcOMuHnvb"
 }
