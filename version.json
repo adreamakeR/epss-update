@@ -1,14 +1,16 @@
 {
-  "version": "2.0.1",
-  "date": "2026-12-11",
+  "version": "2.0.2",
+  "date": "2026-12-17",
   "notes": [
-    "修复大件登录频繁掉线：令牌在上游约 30 分钟无请求即失效，现在开着软件时会自动保活续期；真失效了先尝试从浏览器静默换新令牌，换不到才提示「登录已过期 · 点击重新登录」，不再直接变成未登录",
-    "修复已销毁的单显示「运输中」：销毁后被运往销毁点的中转扫描（签入/离开分拣中心、车次出发到达）不再被当成包裹复活；判定改为反向识别，只有重新上架 / 出库派送 / 签收 / 重新装袋才算恢复",
-    "修复大件「内外都是下单状态」被误标为「内外判定不同」：大件的下单文案是「GOFO GROUND gets the order information」，之前没识别到",
-    "顺带清理：同一系统重新登录后不再累积历史会话（此前一台机器可攒下 60 多个僵尸会话），启动时自动只保留最新一个"
+    "导出与批量导入支持自选字段：点任意「导出」（问题件 CSV/JSON、异常件 CSV/Excel/图片、轨迹 Excel、批量任务结果）先弹窗勾选要导出的字段，默认全选；「导入 Excel 批量查」弹窗上半部分添加文件、下半部分选结果字段。弹窗可点「记住上次选择」，下次同模块导入/导出自动沿用；勾选快速模式时客户相关字段自动取消勾选并禁用",
+    "轨迹判定修复：大件退回件末条「退件面单已打印」不再误判为运输中；内外都是揽收失败时统一为「下单状态 · 揽收失败」，不再误标内外不一致",
+    "轨迹查询只查一个单号时，轨迹区高度随窗口拉长，一屏能看更多事件",
+    "公司网络需走代理时，更新下载可以正常下载；导入 CSV 兼容 Excel 另存的 GBK 编码不再乱码；抓包过滤不再因特殊字符报错",
+    "安全与稳定加固：写操作接口校验同源并补全登录校验；修复一条坏 Cookie 可能导致界面异常的问题；更新包加强 https 与哈希校验（旧版清单保持兼容）"
   ],
-  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.1/epss-workbench-2.0.1.zip",
-  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.1/epss-workbench-patch-2.0.1.zip",
+  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.2/epss-workbench-2.0.2.zip",
+  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.2/epss-workbench-patch-2.0.2.zip",
+  "patchSha256": "8d7367fef0a9fb074cedcf718256160b85749401701b7f996d16ae759e0990b1",
   "patchMinVersion": "1.0.13.1",
   "docUrl": "https://acnjh1thgeif.larkenterprise.com/docx/HIF7dL86To5nwcxK9IZcOMuHnvb"
 }
