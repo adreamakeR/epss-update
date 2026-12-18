@@ -1,16 +1,15 @@
 {
-  "version": "2.0.2",
-  "date": "2026-12-17",
+  "version": "2.0.3",
+  "date": "2026-12-18",
   "notes": [
-    "导出与批量导入支持自选字段：点任意「导出」（问题件 CSV/JSON、异常件 CSV/Excel/图片、轨迹 Excel、批量任务结果）先弹窗勾选要导出的字段，默认全选；「导入 Excel 批量查」弹窗上半部分添加文件、下半部分选结果字段。弹窗可点「记住上次选择」，下次同模块导入/导出自动沿用；勾选快速模式时客户相关字段自动取消勾选并禁用",
-    "轨迹判定修复：大件退回件末条「退件面单已打印」不再误判为运输中；内外都是揽收失败时统一为「下单状态 · 揽收失败」，不再误标内外不一致",
-    "轨迹查询只查一个单号时，轨迹区高度随窗口拉长，一屏能看更多事件",
-    "公司网络需走代理时，更新下载可以正常下载；导入 CSV 兼容 Excel 另存的 GBK 编码不再乱码；抓包过滤不再因特殊字符报错",
-    "安全与稳定加固：写操作接口校验同源并补全登录校验；修复一条坏 Cookie 可能导致界面异常的问题；更新包加强 https 与哈希校验（旧版清单保持兼容）"
+    "问题件查询增强：隐藏「上报时间」列，在 AI判定 前新增「签入时间」列（取对外轨迹第一条有效签入/到达扫描，只显示日期、跟随时区切换，日期距今超 30 天时日期与运单号标红）；新增「导出 Excel」，导出前可勾选字段（含签入时间，不含上报时间）并支持「记住上次选择」",
+    "轨迹判定修复：大件退回件在面单打印/装袋后被到站等中转扫描冲成「运输中」，现在保持「下架 · 退回中」；对外 In Transit, Return in Progress 不再被更早的派送异常叠加成「派送异常 · 无法进入」",
+    "揽收前准备事件「Driver Arrived at Pickup Location」「Pick Up Start」不算有效上网轨迹，不再判「运输中」，归为下单状态；签入时间也不再把它们当作首次签入",
+    "账号密码登录支持「记住账号密码」：勾选后登录成功按小件 / 大件分别记住，下次自动回填（取消勾选登录即清除）；凭据只存本机用户目录，不随安装包或发版打包，也不进版本库"
   ],
-  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.2/epss-workbench-2.0.2.zip",
-  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.2/epss-workbench-patch-2.0.2.zip",
-  "patchSha256": "8d7367fef0a9fb074cedcf718256160b85749401701b7f996d16ae759e0990b1",
+  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.3/epss-workbench-2.0.3.zip",
+  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.3/epss-workbench-patch-2.0.3.zip",
+  "patchSha256": "bae35650a53a7c52b8b4ab06ecd20c22aa7ba4d0979625a5e295ac009cd5395c",
   "patchMinVersion": "1.0.13.1",
   "docUrl": "https://acnjh1thgeif.larkenterprise.com/docx/HIF7dL86To5nwcxK9IZcOMuHnvb"
 }
