@@ -1,15 +1,13 @@
 {
-  "version": "2.0.4",
+  "version": "2.0.4.1",
   "date": "2026-12-23",
   "notes": [
-    "AI判定修复：退件回到首站后才登记破损（如 ORD.H 离开后经 MIA.H / FPR01 退回 ORD.H 再登记破损）不再误判为「首站签入破损」，按责任机构正常判定；缺时间的事件不再被当作首站记录，规则说明显示真实首站机构",
-    "轨迹判定修复：错分件/中转折返写「退回中心」「Return to Hub」或西语 Devuelto al centro 时，不再误判为「下架 · 退回中」或「下架 · 重派」，按正常运输展示并取最新装袋/派送时间；中文「退回中心」不再误命中「退回中」",
-    "桌面窗口恢复加固：长时间最小化或收起到后台后重新打开时，先恢复最小化状态、窗口跑到屏幕外自动夹回可见区域、延迟复查焦点后再收起悬浮球；主窗口关闭后台节流，避免恢复后画面不刷新；新增窗口状态诊断日志",
-    "托盘 / 悬浮球菜单新增「在当前桌面重新打开主窗口」：窗口疑似留在其他虚拟桌面时可一键重新打开"
+    "轨迹判定修复：对外最后轨迹为 Undeliverable Package, Disposal Authorized by Shipper（寄件人授权弃件销毁）时判为「下架 · 销毁」，不再沿用更早的 Return in Process 判成「下架 · 退回中」；西语/中文的授权弃件销毁文案同样识别",
+    "轨迹导出修复：「最后轨迹时间 / 最后轨迹 / 距今天数」改取实际最新一条轨迹，不再取判定锚点事件（退件、销毁流程下导出不再停在较早的 Return in Process / off-shelves）；界面「最后轨迹」显示同步修正"
   ],
-  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.4/epss-workbench-2.0.4.zip",
-  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.4/epss-workbench-patch-2.0.4.zip",
-  "patchSha256": "bbd3632492201cd1e8026528a1c2aefd9d78ccf307a4d7c86e99d727600d64b9",
+  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.4.1/epss-workbench-2.0.4.1.zip",
+  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.4.1/epss-workbench-patch-2.0.4.1.zip",
+  "patchSha256": "6d263c60901e85ba12eb9b283c86871b8e8405651b56f313088255f311f6c0b2",
   "patchMinVersion": "1.0.13.1",
   "docUrl": "https://acnjh1thgeif.larkenterprise.com/docx/HIF7dL86To5nwcxK9IZcOMuHnvb"
 }
