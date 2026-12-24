@@ -1,13 +1,16 @@
 {
-  "version": "2.0.4.1",
-  "date": "2026-12-23",
+  "version": "2.0.5",
+  "date": "2026-12-24",
   "notes": [
-    "轨迹判定修复：对外最后轨迹为 Undeliverable Package, Disposal Authorized by Shipper（寄件人授权弃件销毁）时判为「下架 · 销毁」，不再沿用更早的 Return in Process 判成「下架 · 退回中」；西语/中文的授权弃件销毁文案同样识别",
-    "轨迹导出修复：「最后轨迹时间 / 最后轨迹 / 距今天数」改取实际最新一条轨迹，不再取判定锚点事件（退件、销毁流程下导出不再停在较早的 Return in Process / off-shelves）；界面「最后轨迹」显示同步修正"
+    "AI 理赔判定拆分为「AI理赔判定（旧）」与「AI理赔判定（12.24规则）」两个入口，旧规则逻辑不变；12.24 规则下仅「首站签入破损」沿用旧规则集判不支持理赔，其余产生运输轨迹的破损件判可理赔，查不到运输轨迹判理赔待确认",
+    "12.24 规则新增「超出理赔时效」：签入时间（对外轨迹首条有效签入/到达扫描，即表格「签入时间」列）距今超过 30 天，直接判「超出理赔时效」（规则12.24-0），优先于首站签入与运输轨迹判定",
+    "首站签入破损识别修复：12.24 规则合并内部与对外轨迹判断；剔除揽收前准备（Driver Arrived at Pickup Location 等）等非运输事件；承运商名称类伪网点（如 Gofo-Express）不再被当作中途网点，避免把首站破损误判为可理赔",
+    "旧规则补齐规则 2b：备注只写「漏」等模糊泄漏描述时改判「理赔待确认」（不再被规则 8 判成可理赔），明确写出漏液/泄漏/leaking 仍按规则 2 判不支持理赔",
+    "轨迹判定补充被抢异常：内部轨迹 Robbed / 被抢 / Stolen 等识别为「派送异常 · 被抢」，与外部 Delivery Exception 视为内外一致，不再误报轨迹不一致"
   ],
-  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.4.1/epss-workbench-2.0.4.1.zip",
-  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.4.1/epss-workbench-patch-2.0.4.1.zip",
-  "patchSha256": "6d263c60901e85ba12eb9b283c86871b8e8405651b56f313088255f311f6c0b2",
+  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.5/epss-workbench-2.0.5.zip",
+  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.5/epss-workbench-patch-2.0.5.zip",
+  "patchSha256": "b6f8d43c370952f61ca047577285b40d770844432af7c25b6d001e3cb9382203",
   "patchMinVersion": "1.0.13.1",
   "docUrl": "https://acnjh1thgeif.larkenterprise.com/docx/HIF7dL86To5nwcxK9IZcOMuHnvb"
 }
