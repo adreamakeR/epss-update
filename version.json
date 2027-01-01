@@ -1,12 +1,13 @@
 {
-  "version": "2.0.5.1",
-  "date": "2026-12-29",
+  "version": "2.0.6",
+  "date": "2027-01-01",
   "notes": [
-    "AI 判定修复（12.24 规则）：西语破损登记描述「Paquete dañado」此前未被识别为破损事件，导致首站签入破损被误判为「可理赔」；现已纳入识别，首站签入破损按 12.24-1 沿用旧规则判「不支持理赔」（如 GFUS01086003959556，上一环节为非gofo机构）"
+    "问题件新增「签收后上报」标记：破损件上报时间晚于对外轨迹最后一条签收时间时，「问题件类型」旁显示琥珀色「签收后上报」小标签（悬停显示签收时间与上报时间）；导出 Excel 新增「签收后上报」列（默认勾选，命中写「是」）；复用签入时间异步接口的对外轨迹，不新增轨迹请求",
+    "AI 理赔判定纳入「签收后上报」规避：「AI理赔判定（旧）」与「AI理赔判定（12.24规则）」遇到签收后上报的破损件均直接显示「签收后上报」（红色徽标，悬停显示签收与上报时间），不再给出可理赔 / 不支持理赔 / 待确认等结论"
   ],
-  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.5.1/epss-workbench-2.0.5.1.zip",
-  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.5.1/epss-workbench-patch-2.0.5.1.zip",
-  "patchSha256": "283cf8da0af7cc9313c627a086627a8c73a94a518eca63f4d6a08236cac5a7f2",
+  "downloadUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.6/epss-workbench-2.0.6.zip",
+  "patchUrl": "https://github.com/adreamakeR/epss-update/releases/download/v2.0.6/epss-workbench-patch-2.0.6.zip",
+  "patchSha256": "e4b85c6d45243cc5efa0c78c8c93ad74ee356d90249da1b7c85bebd8eb4d6f2e",
   "patchMinVersion": "1.0.13.1",
   "docUrl": "https://acnjh1thgeif.larkenterprise.com/docx/HIF7dL86To5nwcxK9IZcOMuHnvb"
 }
